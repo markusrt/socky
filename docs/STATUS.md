@@ -32,7 +32,8 @@ commands, outcomes, review findings and screenshots go to
   `specs/002-sizing-research/report.md`, script `pairs.mjs`; go for 003
 - `003-size-generator` (Light): C3 accepted 2026-11-20 (round 4, r28);
   pairs 15/16 … 45/46 are the standard (ADR 0007, constitution 2.0.0);
-  merged via its PR (expert-review) and live once the owner merges
+  merged 2026-11-20 (PR #4, `8c2904d`), Pages deploy green, live bundle
+  checked 2026-11-27; retro sent upstream (markusrt/mvp-starter#3)
 - Knitter: starts 27/28 on the live app; that is her first check of 003
   (r29, P2, SC-005 open)
 - Pending owner decisions: none
@@ -71,8 +72,8 @@ commands, outcomes, review findings and screenshots go to
 
 ## Exact next action
 
-1. After the owner merged the 003 PR: create branch `003-size-generator-c2`
-   from the updated `main`, first commit = STATUS "live" + PR number.
-2. When the owner reports her 27/28 check (r30+): record it in
-   `specs/003-size-generator/feedback/round-5.md`; a wrong count is a fix
-   on a new branch. Next roadmap item: M3 (web login + D1, size editor).
+1. Branch `003-size-generator-c2` (from `main` after PR #4) holds only this
+   STATUS update so far; continue here. Roadmap after that: M3.
+2. Owner brings new knitter input on the reduce wording (Reihen vs Runden,
+   spec Clarifications 2026-11-20): record `feedback/round-5.md` (next id
+   r30) with her 27/28 check (r29, SC-005), read back, triage, fix here.
