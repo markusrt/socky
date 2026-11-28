@@ -48,3 +48,19 @@ issue on `markusrt/mvp-starter` (AGENTS.md, handoff step 9) and links it here.
 - Spec Kit 1.2.1's constitution command expects template placeholders; for a
   project-amendments-only change it was simpler to edit the section by hand
   and bump the version, which the skill text does not mention.
+
+## 2026-11-28 — 003 follow-up accepted (round 5, C3 re-check; not sent)
+
+- The live-check variant from the last retro happened: her first real use
+  of the merged feature found a domain error (a Reihe at "Maschen
+  reduzieren" is half a round) that no review caught, because the spec, the
+  research and the reviewer all used the team's reading of "Reihe". A rule
+  "for every new counted step, ask the knitter how one tap is knitted, in
+  her words" would have caught it before the merge.
+- The frozen golden fixture held a field that changed meaning (`gusset` =
+  length in rounds, no longer the app count). Splitting the rule in code kept
+  the fixture frozen; the template could say that frozen fixtures pin values,
+  so a changed meaning gets a new name rather than an edited fixture.
+- The orb's preview server died silently on pause; the round report promised
+  a URL that later failed. Reports from orbs should say the preview can stop
+  and how to ask for a restart (this one did, which saved a round trip).
