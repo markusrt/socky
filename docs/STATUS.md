@@ -34,14 +34,16 @@ commands, outcomes, review findings and screenshots go to
   pairs 15/16 … 45/46 are the standard (ADR 0007, constitution 2.0.0);
   merged 2026-11-20 (PR #4, `8c2904d`), Pages deploy green, live bundle
   checked 2026-11-27; retro sent upstream (markusrt/mvp-starter#3)
-- Knitter: starts 27/28 on the live app; that is her first check of 003
-  (r29, P2, SC-005 open)
-- Pending owner decisions: none
+- Knitter: finished 27/28 on the live app (round 5, r30–r31): length
+  ~16.5 cm as modelled (16.2 cm); "Maschen reduzieren" must be middle / 2
+  half-round Reihen of 2 decreases (27/28: 5), not ceil(middle / 4) of 4
+- Pending owner decisions: keep foot counts unchanged; saved pairs keep the
+  old reduce step (feedback/round-5.md "Not stated")
 
 ## Counters
 
 - Rounds held: 4 (1 = 001 C3, 2–3 = 002 C1, 4 = 003 C3); global counters
-- Last feedback id: r29 (r15, r27 on 001; r01–r14, r16–r26 on 002; r28–r29 on 003)
+- Last feedback id: r31 (r15, r27 on 001; r01–r14, r16–r26 on 002; r28–r31 on 003)
 
 ## Machine
 
@@ -72,8 +74,8 @@ commands, outcomes, review findings and screenshots go to
 
 ## Exact next action
 
-1. Branch `003-size-generator-c2` (from `main` after PR #4) holds only this
-   STATUS update so far; continue here. Roadmap after that: M3.
-2. Owner brings new knitter input on the reduce wording (Reihen vs Runden,
-   spec Clarifications 2026-11-20): record `feedback/round-5.md` (next id
-   r30) with her 27/28 check (r29, SC-005), read back, triage, fix here.
+1. Branch `003-size-generator-c2` (from `main` after PR #4) holds this STATUS update
+   and the round-5 record; continue here. Roadmap after that: M3.
+2. Round 5 recorded (`feedback/round-5.md`, r30–r31). After the owner
+   answers the two open points: clarify the spec, tasks, analyze, then
+   change the reduce rule here (next feedback id r32).
