@@ -46,8 +46,9 @@ Reihe: nur 2 Maschen abnehmen" no longer applies. This replaces the
   model counts the reduce step as ceil(middle / 4) rounds of length; middle / 2
   half-round Reihen are the same length within half a round, so the team
   recommends keeping every foot count (asked 2026-11-28).
+  **Answer 2026-11-28: "Both yes"** — foot counts stay.
 - Whether pairs saved with the old 3-Reihen step keep it (P4). Recommended:
   yes, saved pairs count as they were saved; only new pairs get the new step
-  (asked 2026-11-28).
+  (asked 2026-11-28). **Answer 2026-11-28: "Both yes"** — saved pairs keep it.
 - The fit on the child's foot (SC-005 stays open for the fit until she has tried
   it on).

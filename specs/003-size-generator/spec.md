@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-19
 
-**Status**: Accepted (C3, round 4, 2026-11-20, r28; her P2 check on the live app pending, r29)
+**Status**: Accepted (C3, round 4, 2026-11-20, r28); round 5 (2026-11-28, r30–r31) changes the "Maschen reduzieren" count
 
 **Spec Language**: en
 
@@ -34,6 +34,12 @@ Research 002 produced a sizing model by size pair (15/16 … 49/50) that the kni
 - Q: Wording and button for the counted "Maschen reduzieren"? → A: Always "Reihen", as everywhere else ("the sock is round and a technical row is always a circle, still we name it Row"): "3 Reihen · bis 56 Maschen (wie Anschlag)", "Letzte Reihe: nur 2 Maschen abnehmen", button "Reihe fertig".
 - Q: Plan shown inline on "Neue Socke" instead of the "Pläne prüfen" list? → A: Yes.
 
+### Session 2026-11-28
+
+- Q: Her 27/28 on the live app (r31): how is "Maschen reduzieren" knitted? → A: "Reihen" is the right word, but at this step a Reihe is half a round (the two sides are not joined yet) with 2 decreases; so the step is Aufteilung middle / 2 Reihen (27/28: 5), not ceil(middle / 4) Reihen of 4 with a 2-stitch last Reihe. The note "Letzte Reihe: nur 2 Maschen abnehmen" is dropped for new pairs. Replaces the 2026-11-20 count and note.
+- Q: Do the foot rows ("Fuß") change? → A: No; every foot count of the accepted table stays (the length model keeps its rounds; middle / 2 half-round Reihen differ by at most half a round).
+- Q: Do saved pairs with the old count change? → A: No; saved pairs count as they were saved (P4), only new pairs get the new count.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Start a pair by size pair (Priority: P1)
@@ -47,7 +53,7 @@ The knitter taps "Neue Socke starten" and chooses her size from one list "Größ
 **Acceptance Scenarios**:
 
 1. **Given** the home screen, **When** she taps "Neue Socke starten", **Then** she sees the list "Größe" with exactly the 16 pairs 15/16 … 45/46 in ascending order, each as "<Paar> · <M> Maschen", and no other size.
-2. **Given** the list, **When** she chooses 27/28, **Then** the plan below shows 56 Maschen (28 / Nadel), Bündchen 33, Rechte Reihen 11, Ferse 26, Aufteilung 9-10-9, 14 aufnehmen, 3 nach dem Zusammenstricken, Maschen reduzieren 3 Reihen, Fuß 41, Spitze 2-1 ×2, 1-1 ×3.
+2. **Given** the list, **When** she chooses 27/28, **Then** the plan below shows 56 Maschen (28 / Nadel), Bündchen 33, Rechte Reihen 11, Ferse 26, Aufteilung 9-10-9, 14 aufnehmen, 3 nach dem Zusammenstricken, Maschen reduzieren 5 Reihen, Fuß 41, Spitze 2-1 ×2, 1-1 ×3.
 3. **Given** 27/28 chosen, **When** she taps "Starten", **Then** the knitting screen shows "Größe 27/28 · 56 Maschen" and the first step "Maschen anschlagen: 56 Maschen (2 Nadeln = 28 / Nadel)".
 4. **Given** any pair, **When** she starts it, **Then** every count equals the accepted table, including her choice 39/40 = 50 foot rows and her knitted pairs 17/18, 19/20, 37/38, 45/46.
 
@@ -55,17 +61,17 @@ The knitter taps "Neue Socke starten" and chooses her size from one list "Größ
 
 ### User Story 2 - Count the "Maschen reduzieren" rounds (Priority: P2)
 
-After "Nach dem Zusammenstricken" she reduces the picked-up stitches: 4 per round (one at each edge of each needle) until the cast-on count is back. The app shows "Maschen reduzieren: 3 Reihen, bis 68 Maschen (wie Anschlag)" and counts one tap per round like every other counted step. When the extra stitches are 6 or 10, it says "Letzte Reihe: nur 2 Maschen abnehmen".
+After "Nach dem Zusammenstricken" she reduces the picked-up stitches: 2 per Reihe (a Reihe is half a round here) until the cast-on count is back, so the step has Aufteilung middle / 2 Reihen. The app shows "Maschen reduzieren: 6 Reihen, bis 68 Maschen (wie Anschlag)" and counts one tap per Reihe like every other counted step (round 5, r31).
 
 **Why this priority**: She asked for it (r23); today it is one "Fertig" tap and she counts these rounds in her head.
 
-**Independent Test**: Start 37/38 (middle 12): the step needs 3 taps and shows no note. Start 27/28 (middle 10): it needs 3 taps and shows the 2-stitch note. Undo works on the step.
+**Independent Test**: Start 37/38 (middle 12): the step needs 6 taps. Start 27/28 (middle 10): it needs 5 taps. Neither shows a note. Undo works on the step.
 
 **Acceptance Scenarios**:
 
-1. **Given** a new pair at "Maschen reduzieren", **When** she looks at the step, **Then** she sees the number of rounds and the cast-on count to reach, for example "3 Reihen" and "bis 68 Maschen (wie Anschlag)".
-2. **Given** that step, **When** she taps "Reihe fertig" once per round, **Then** the counter advances by one per tap and the step ends after the last round.
-3. **Given** a pair whose Aufteilung middle is 6 or 10 (15/16 and 21/22 … 31/32), **When** she is on that step, **Then** she sees "Letzte Reihe: nur 2 Maschen abnehmen"; pairs with middle 8 or 12 show no such note.
+1. **Given** a new pair at "Maschen reduzieren", **When** she looks at the step, **Then** she sees the number of rounds and the cast-on count to reach, for example "6 Reihen" and "bis 68 Maschen (wie Anschlag)".
+2. **Given** that step, **When** she taps "Reihe fertig" once per Reihe, **Then** the counter advances by one per tap and the step ends after the last Reihe.
+3. **Given** any new pair, **When** she is on that step, **Then** it has Aufteilung middle / 2 Reihen (15/16: 3, 17/18 and 19/20: 4, 21/22 … 31/32: 5, 33/34 … 45/46: 6) and shows no "Letzte Reihe" note.
 4. **Given** the step, **When** she undoes a tap, **Then** the counter goes back by one, as on other counted steps.
 
 ---
@@ -90,7 +96,8 @@ Pairs she saved before this change (old sizes, single-tap "Maschen reduzieren") 
 - 47/48 and 49/50 are never offered, though the calculation can produce them.
 - Pairs with the same stitch count (for example 25/26 and 27/28, both 56) differ only in foot rows; construction and tip are identical.
 - 15/16 (36 stitches, 6-6-6, 9 aufnehmen) and 17/18 (44 stitches) have no REGIA column of their own; their construction comes from her rules, not from the chart.
-- A middle of 6 means 2 rounds: 4 then 2 stitches (the note shows); a middle of 8 means 2 rounds of 4 (no note).
+- A middle of 6 means 3 Reihen of 2; a middle of 8 means 4 Reihen of 2. The middle is always even.
+- A saved pair with the round-4 count (for example 27/28 with 3 Reihen and the "Letzte Reihe" note) keeps it (P4).
 - A saved pair from before that is mid-way through the single-tap "Maschen reduzieren" stays single-tap.
 
 ## Requirements *(mandatory)*
@@ -99,12 +106,12 @@ Pairs she saved before this change (old sizes, single-tap "Maschen reduzieren") 
 
 - **FR-001**: The size list MUST offer exactly the pairs 15/16, 17/18 … 45/46 in ascending order, and no other size (no 47/48, 49/50, nor the former sizes 15, 18, 37/38, 40/41, 50/51).
 - **FR-002**: Each list entry MUST read "<Paar> · <M> Maschen"; the field is labelled "Größe"; no "Tabelle", "berechnet" or "gestrickt" marking appears for pairs.
-- **FR-003**: Starting a pair MUST produce, for every step, the counts of the accepted table (`specs/002-sizing-research/vergleich-paare-de.md`, Tabelle 1): Maschen (and per needle on 2 needles), Bündchen, Rechte Reihen, Ferse, Aufteilung, aufnehmen, nach Zusammenstricken, Maschen reduzieren (rounds), Fuß, Spitze.
+- **FR-003**: Starting a pair MUST produce, for every step, the counts of the accepted table (`specs/002-sizing-research/vergleich-paare-de.md`, Tabelle 1): Maschen (and per needle on 2 needles), Bündchen, Rechte Reihen, Ferse, Aufteilung, aufnehmen, nach Zusammenstricken, Maschen reduzieren (Aufteilung middle / 2 Reihen, r31; the table's rounds column stays the length used for Fuß), Fuß, Spitze.
 - **FR-004**: The counts MUST come from one size-pair model (rules of `report.md` §4) with the precedence her choice, else her knitted pair, else computed; the model MUST also produce 47/48 and 49/50 so they can be offered later without new rules.
 - **FR-005**: The construction class (M: Aufteilung, Ferse, aufnehmen, Spitze) and the foot size (pair: foot rows) MUST stay distinct in data, logic, display and tests (P3).
 - **FR-006**: Before "Starten", the screen MUST show the plan of the chosen pair (every step with its count), updating when she chooses another pair.
-- **FR-007**: For new pairs, "Maschen reduzieren" MUST be a counted step: target = the table's rounds, one tap per round, undo as on other counted steps; it shows "<N> Reihen" and "bis <M> Maschen (wie Anschlag)".
-- **FR-008**: When the Aufteilung middle leaves a 2-stitch last round (middle not divisible by 4), the step MUST show "Letzte Reihe: nur 2 Maschen abnehmen".
+- **FR-007**: For new pairs, "Maschen reduzieren" MUST be a counted step: target = Aufteilung middle / 2 Reihen (r31), one tap per Reihe, undo as on other counted steps; it shows "<N> Reihen" and "bis <M> Maschen (wie Anschlag)".
+- **FR-008**: New pairs MUST NOT show "Letzte Reihe: nur 2 Maschen abnehmen" (every Reihe takes 2, r31); saved pairs that carry the note keep showing it (FR-010).
 - **FR-009**: The knitting screen and the home list MUST show new pairs as "<Paar> · <M> Maschen"; pairs saved before this feature MUST keep their stored labels as today.
 - **FR-010**: Saved pairs in today's stored format (key `Socky.sessions.v1`, frozen fixtures in `packages/web/src/storage-fixtures/`) MUST load, resume and count unchanged, including their single-tap "Maschen reduzieren", with no storage notice (P4).
 - **FR-011**: New pairs MUST be saved in a shape that the current stored-pair check accepts, so that reading never depends on the size list.
@@ -122,7 +129,7 @@ Pairs she saved before this change (old sizes, single-tap "Maschen reduzieren") 
 
 ### Measurable Outcomes
 
-- **SC-001**: For all 16 offered pairs, 100% of counts in a started pair equal the accepted table.
+- **SC-001**: For all 16 offered pairs, 100% of counts in a started pair equal the accepted table, except "Maschen reduzieren", which equals Aufteilung middle / 2 (r31).
 - **SC-002**: Her five knitted or chosen pairs (17/18, 19/20, 37/38, 39/40 = 50 foot rows, 45/46) are reproduced exactly.
 - **SC-003**: From the home screen, starting 27/28 takes at most three taps plus choosing the size, on phone and desktop sizes.
 - **SC-004**: The frozen fixtures of the stored format load and resume with zero differences and no notice.

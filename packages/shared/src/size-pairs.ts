@@ -179,8 +179,18 @@ const legFor = (m: number): number =>
 /** Rows after joining: 3 up to 56 M, else 5. */
 const postJoinFor = (m: number): number => (m <= 56 ? 3 : 5);
 
-/** Maschen reduzieren (r12, r23): 4 stitches per row until the middle number is gone. */
-const reduceRowsFor = (split: readonly [number, number, number]): number => Math.ceil(split[1] / 4);
+/**
+ * Length of Maschen reduzieren in rounds for the foot model (report §4, r12, r23).
+ * Kept as fitted so the accepted foot counts stay (round 5).
+ */
+const reduceLengthRoundsFor = (split: readonly [number, number, number]): number =>
+  Math.ceil(split[1] / 4);
+
+/**
+ * Maschen reduzieren as she knits it (r31): Reihen of half a round with 2 decreases
+ * each, until the middle number is gone. The middle is always even.
+ */
+const reduceRowsFor = (split: readonly [number, number, number]): number => split[1] / 2;
 
 /** Construction class for cast-on M (P3: independent of the foot size). */
 export function constructionFor(m: number): Construction {
@@ -198,7 +208,7 @@ export function constructionFor(m: number): Construction {
 /** Rows from heel cap to tip end, without the plain foot. */
 function fixedRows(m: number): number {
   const split = heelSplitFor(m);
-  return 2 * split[0] + postJoinFor(m) + reduceRowsFor(split) + tipRoundCount(tipFor(m));
+  return 2 * split[0] + postJoinFor(m) + reduceLengthRoundsFor(split) + tipRoundCount(tipFor(m));
 }
 
 // --- Fits from her data ------------------------------------------------------------------

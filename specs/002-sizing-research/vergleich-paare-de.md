@@ -9,6 +9,9 @@ Mit deinen Antworten abgestimmt. Ändert nichts an der App.
 - Bündchen, Rechte Reihen, Ferse, nach Zusammenstricken und Fuß sind Reihen. Maschen
   reduzieren: Runden mit 4 Abnahmen (je 1 am Rand jeder Nadel), bis die Anschlagzahl
   wieder da ist; bei 6 oder 10 überzähligen Maschen nimmt die letzte Runde nur 2 ab.
+  **Seit 28.11.2026 (r31):** du strickst hier halbe Runden (Reihen) mit je 2 Abnahmen,
+  also Mitte der Aufteilung / 2 Reihen (27/28: 5). Die App zählt so; die Spalte unten
+  bleibt die Länge in Runden, mit der der Fuß berechnet ist.
 - Spitze: „2-1 ×1“ heißt 2 rechts, 1 Abnahme, einmal.
 - 47/48 und 49/50 werden jetzt nicht gebraucht; mit 76 Maschen wären sie enger als deine
   anderen Socken.

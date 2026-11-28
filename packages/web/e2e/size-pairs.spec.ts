@@ -46,14 +46,15 @@ test("choosing 27/28 shows its plan and starts it in three taps", async ({ page 
     "9-10-9",
     "14 Maschen aufnehmen",
     "3 rechte Reihen",
-    "3 Reihen · bis 56 Maschen (wie Anschlag)",
-    "Letzte Reihe: nur 2 Maschen abnehmen",
+    "5 Reihen · bis 56 Maschen (wie Anschlag)",
     "41 rechte Reihen",
     "1. Runde: (2 rechts, 1 Abnahme) ×2",
     "2. Runde: (1 rechts, 1 Abnahme) ×3",
   ]) {
     await expect(plan.getByText(line, { exact: true })).toBeVisible();
   }
+  // r31: every Reihe takes 2, so new pairs carry no "Letzte Reihe" note.
+  await expect(plan.getByText("Letzte Reihe: nur 2 Maschen abnehmen")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Starten" }).click();
   await expect(page.getByRole("heading", { name: "Größe 27/28 · 56 Maschen" })).toBeVisible();
@@ -63,7 +64,7 @@ test("choosing 27/28 shows its plan and starts it in three taps", async ({ page 
   await expect(page.getByRole("button", { name: /27\/28 · 56 Maschen/ })).toBeVisible();
 });
 
-test("Maschen reduzieren counts Reihen, with the 2-stitch note and undo", async ({ page }) => {
+test("a saved pair keeps its round-4 reduce step (3 Reihen, note) and undo", async ({ page }) => {
   await seed(page, fixture("sessions-v1-pairs.json"));
   await page.getByRole("button", { name: /27\/28 · 56 Maschen.*Maschen reduzieren/ }).click();
 

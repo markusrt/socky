@@ -22,6 +22,7 @@ export const STEP_LABELS: Record<StepKey, string> = {
 export const TECHNIQUE_NOTES: Record<string, string> = {
   "note.pickup_together_then_twisted": "Erst zusammen dann verschränkt",
   "note.decrease_twisted_then_together": "Maschenreduzieren erst verschränkt dann zusammen",
+  // Only pairs saved before round 5 (r31) carry this note; kept for them (P4).
   "note.reduce_last_row_two": "Letzte Reihe: nur 2 Maschen abnehmen",
 };
 

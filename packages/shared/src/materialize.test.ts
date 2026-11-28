@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { REGIA_4_FAEDIG_PATTERN } from "./fixtures/pattern-seed";
 import { formatCountLine, formatTipCount } from "./labels";
-import {
-  isPairStepComplete,
-  materializePlan,
-  REDUCE_LAST_ROW_NOTE_KEY,
-  tickRow,
-  untickRow,
-} from "./materialize";
+import { isPairStepComplete, materializePlan, tickRow, untickRow } from "./materialize";
 import {
   deriveTipRounds,
   getChartSize,
@@ -126,7 +120,7 @@ describe("materializePlan (size pairs, ADR 0007)", () => {
     expect(k.leg?.targetCount).toBe(11);
     expect(k.heel?.targetCount).toBe(26);
     expect(k.postJoin?.targetCount).toBe(3);
-    expect(k.reduceToCastOn?.targetCount).toBe(3);
+    expect(k.reduceToCastOn?.targetCount).toBe(5);
     expect(k.plainFoot?.targetCount).toBe(41);
     // Spitze 2-1 ×2, 1-1 ×3
     expect(k.tip?.tipRounds?.map((r) => [r.unitSegments[0].count, r.times])).toEqual([
@@ -177,21 +171,22 @@ describe("materializePlan (size pairs, ADR 0007)", () => {
 });
 
 describe("Maschen reduzieren (r23): counted rows, 2-stitch note", () => {
+  // r31: Reihen of half a round with 2 decreases, Aufteilung middle / 2; no note.
   it.each([
-    ["15/16", 2, true],
-    ["17/18", 2, false],
-    ["19/20", 2, false],
-    ["27/28", 3, true],
-    ["29/30", 3, true],
-    ["31/32", 3, true],
-    ["33/34", 3, false],
-    ["37/38", 3, false],
-    ["45/46", 3, false],
-  ])("%s: %i rows, note %s", (label, rows, note) => {
+    ["15/16", 3],
+    ["17/18", 4],
+    ["19/20", 4],
+    ["21/22", 5],
+    ["27/28", 5],
+    ["31/32", 5],
+    ["33/34", 6],
+    ["37/38", 6],
+    ["45/46", 6],
+  ])("%s: %i Reihen, no note", (label, rows) => {
     const step = byKey(label).reduceToCastOn;
     expect(step?.unit).toBe("rounds");
     expect(step?.targetCount).toBe(rows);
-    expect(step?.techniqueNoteKey === REDUCE_LAST_ROW_NOTE_KEY).toBe(note);
+    expect(step?.techniqueNoteKey).toBeUndefined();
   });
 });
 

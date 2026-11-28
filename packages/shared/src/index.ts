@@ -31,7 +31,6 @@ export {
   isPairStepComplete,
   isStepComplete,
   materializePlan,
-  REDUCE_LAST_ROW_NOTE_KEY,
   tickRow,
   untickRow,
 } from "./materialize";

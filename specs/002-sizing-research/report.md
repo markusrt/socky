@@ -44,7 +44,7 @@ node specs/002-sizing-research/pairs.mjs --pair 27/28 # one pair as JSON
 | Bündchen | round(0.584 × M + 0.24) | least squares, her 9 certain socks (`CUFF`) |
 | Rechte Reihen | 5 if M ≤ 44; 15 if M ≥ 68; else round(8 + (M − 48) × 0.35) | her sizes; accepted for children (r13) |
 | nach Zusammenstricken | 3 if M ≤ 56, else 5 | her sizes |
-| Maschen reduzieren | ceil(middle / 4) rounds: 4 per round (1 at each edge of each needle), last round 2 if middle is 6 or 10 | r12, r23 |
+| Maschen reduzieren | length: ceil(middle / 4) rounds (used for Fuß); knitted and counted in the app as middle / 2 Reihen of half a round with 2 decreases each (r31, 003 round 5) | r12, r23, r31 |
 | Spitze | 3-1: 1 if M ≥ 60; 2-1: 2 if M ≥ 52 else 1; 1-1: 5 if M ≥ 76, 4 if M ≥ 68, else 3; then every round to 8 stitches (not counted) | her sizes = REGIA |
 | Fuß | round(5.2 × s(L) × L − fixed), L = L(`hi`) | P4 below |
 
