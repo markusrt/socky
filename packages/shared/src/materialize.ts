@@ -8,9 +8,6 @@ import type {
 } from "./domain";
 import { deriveTipRounds, NEEDLE_COUNT } from "./size-chart-seed";
 
-/** Technique note on "Maschen reduzieren" when the last row takes only 2 stitches. */
-export const REDUCE_LAST_ROW_NOTE_KEY = "note.reduce_last_row_two";
-
 const PAIR_COUNT_KEYS: ReadonlySet<string> = new Set<keyof SizePairCounts>([
   "cuff",
   "leg",
@@ -42,15 +39,11 @@ export function materializePlan(pattern: Pattern, pair: SizePair): SteppedPlan {
 }
 
 function materializeStep(step: PatternStep, sortIndex: number, pair: SizePair): PlannedStep {
-  const noteKey =
-    step.key === "reduceToCastOn" && pair.construction.heelSplit[1] % 4 !== 0
-      ? REDUCE_LAST_ROW_NOTE_KEY
-      : step.techniqueNoteKey;
   const base = {
     stepKey: step.key,
     sortIndex,
     titleKey: step.titleKey,
-    ...(noteKey !== undefined ? { techniqueNoteKey: noteKey } : {}),
+    ...(step.techniqueNoteKey !== undefined ? { techniqueNoteKey: step.techniqueNoteKey } : {}),
     unit: step.unit,
     stitch: step.stitch,
   };

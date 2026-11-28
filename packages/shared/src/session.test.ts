@@ -63,10 +63,10 @@ describe("sequential pair session (one sock at a time)", () => {
     expect(s.castOnTotal).toBe(44);
   });
 
-  it("Maschen reduzieren is counted in rows (r23)", () => {
+  it("Maschen reduzieren is counted in Reihen of 2 decreases (r23, r31)", () => {
     const reduce = newSession().steps.find((x) => x.stepKey === "reduceToCastOn");
     expect(reduce?.unit).toBe("rounds");
-    expect(reduce?.targetCount).toBe(2);
+    expect(reduce?.targetCount).toBe(4);
   });
 
   it("castOn, split, pickup and reduceToCastOn carry construction values", () => {

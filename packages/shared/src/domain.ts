@@ -131,7 +131,7 @@ export interface SizePairCounts {
   leg: number;
   heel: number;
   postJoin: number;
-  /** Maschen reduzieren: rows of 4 decreases until the cast-on count is back. */
+  /** Maschen reduzieren: Reihen (half rounds) of 2 decreases until the cast-on count is back (r31). */
   reduceToCastOn: number;
   plainFoot: number;
 }

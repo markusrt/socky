@@ -315,8 +315,10 @@ Full rules: `docs/domain/groessenmodell.md`.
 - Values: her choice, else her knitted pair, else computed; no "berechnet"
   marking in the app; the golden fixture `size-pairs-v1.json` is frozen
 - She knits on **2 needles** (`castOnPerNeedle2`)
-- Maschen reduzieren: counted, ceil(middle / 4) Reihen of 4 decreases; note
-  "Letzte Reihe: nur 2 Maschen abnehmen" when the middle is 6 or 10
+- Maschen reduzieren: counted, middle / 2 Reihen (a Reihe is half a round,
+  sides not joined yet) of 2 decreases (r31); the foot model still counts
+  ceil(middle / 4) rounds of length. Pairs saved before round 5 keep their
+  3 Reihen and "Letzte Reihe: nur 2 Maschen abnehmen" note (P4)
 - Tip: first three schedule rows only; "In jeder Runde" close is not
   counted; one tap per single rechts / Abnahme
 - A **pair session** tracks two socks, knitted one after the other

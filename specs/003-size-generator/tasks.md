@@ -40,6 +40,13 @@
 
 - [x] T013 [GATE] C3 checkpoint (owner-facing: "Ready to accept", Light, US1–US3): run `pnpm verify`; start `pnpm --filter @socky/web dev --host 127.0.0.1 --port 5173 --strictPort` and confirm the URL responds; if knitting rules or tap feel changed, include a step for the knitter (constitution amendment P2); draft the round report from docs/templates/round-report.md (≤3 owner steps); run the `reviewer` subagent (code review plus walk-through of the owner steps with screenshots) and fix blockers; save the report as specs/003-size-generator/review/round-<k>.md; update docs/STATUS.md (checkpoint, round counter, next action) and the spec in the same commit, and append evidence to docs/journal/003-size-generator.md; commit; post the report in chat; then **STOP** and wait for an explicit owner decision. Never mark accepted without a recorded owner decision. After acceptance: write the retro entry (docs/retro.md) and offer to send it upstream.
 
+## Phase 8: Round 5 feedback (r31, 2026-11-28)
+
+- [x] T014 [US2] Model and materialize: `counts.reduceToCastOn` = Aufteilung middle / 2 Reihen (a Reihe is half a round, 2 decreases); keep `ceil(middle / 4)` only as the length rounds inside `fixedRows` so every foot count and `fixtures/size-pairs-v1.json` stay unchanged; drop the "Letzte Reihe" note for new pairs, keep its label for saved pairs; unit tests: 15/16 → 3, 17/18 and 19/20 → 4, 27/28 → 5, 37/38 and 45/46 → 6, no note; Tabelle 1 test's reduce column to middle / 2; foot counts unchanged (FR-003, FR-007, FR-008, SC-001)
+- [x] T015 [US2] [US3] Playwright: 27/28 plan shows "5 Reihen · bis 56 Maschen (wie Anschlag)" and no note; the frozen `sessions-v1-pairs.json` pair still counts 3 Reihen with its note (FR-007, FR-008, FR-010, SC-004)
+- [x] T016 [P] Docs: AGENTS.md cheat-sheet, `report.md` §4 row and `vergleich-paare-de.md` note (column = length rounds, app counts middle / 2 Reihen), `quickstart.md` 27/28 steps
+- [ ] T017 [GATE] C3 re-check (round 6): same procedure as T013 (verify, URL, report with a knitter step for the new count, reviewer, STATUS, journal, commit, post, **STOP**)
+
 ## Dependencies & Execution Order
 
 - T001 → T002 → T003 → T004 → T005 ∥ US1 (T006 → T007) → US2 (T008 → T009) → US3 (T010) → T011 ∥ T012 → T013
