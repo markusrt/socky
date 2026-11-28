@@ -37,12 +37,13 @@ commands, outcomes, review findings and screenshots go to
 - Knitter: finished 27/28 on the live app (round 5, r30–r31): length
   ~16.5 cm as modelled (16.2 cm); "Maschen reduzieren" must be middle / 2
   half-round Reihen of 2 decreases (27/28: 5), not ceil(middle / 4) of 4
-- Pending owner decisions: keep foot counts unchanged; saved pairs keep the
-  old reduce step (feedback/round-5.md "Not stated")
+  Owner 2026-11-28: foot counts stay, saved pairs keep the old step. Fixed
+  on `003-size-generator-c2` (T014–T016); round 5 report posted (T017 GATE)
+- Pending owner decisions: round 5 Q1 (accept after her steps 1–3)
 
 ## Counters
 
-- Rounds held: 4 (1 = 001 C3, 2–3 = 002 C1, 4 = 003 C3); global counters
+- Rounds held: 5 (1 = 001 C3, 2–3 = 002 C1, 4–5 = 003 C3); global counters
 - Last feedback id: r31 (r15, r27 on 001; r01–r14, r16–r26 on 002; r28–r31 on 003)
 
 ## Machine
@@ -51,8 +52,8 @@ commands, outcomes, review findings and screenshots go to
 
 ## Worktree
 
-- Active branch `003-size-generator` (from `main` after PR #3); Spec Kit:
-  `SPECIFY_FEATURE_DIRECTORY=specs/003-size-generator`
+- Active branch `003-size-generator-c2` (from `main` after PR #4, not
+  pushed); Spec Kit: `SPECIFY_FEATURE_DIRECTORY=specs/003-size-generator`
 
 ## Roadmap (owner-approved order, 2026-11-14)
 
@@ -74,8 +75,7 @@ commands, outcomes, review findings and screenshots go to
 
 ## Exact next action
 
-1. Branch `003-size-generator-c2` (from `main` after PR #4) holds this STATUS update
-   and the round-5 record; continue here. Roadmap after that: M3.
-2. Round 5 recorded (`feedback/round-5.md`, r30–r31). After the owner
-   answers the two open points: clarify the spec, tasks, analyze, then
-   change the reduce rule here (next feedback id r32).
+1. Wait for the owner's round 5 decision (`review/round-5.md`, GATE T017).
+   Record it as `feedback/round-6.md` (next id r32). On accept: tick T017,
+   `pnpm ship --mode expert-review` from `003-size-generator-c2` (new PR),
+   the owner merges. Roadmap after that: M3.

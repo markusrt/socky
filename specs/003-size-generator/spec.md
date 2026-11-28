@@ -59,7 +59,7 @@ The knitter taps "Neue Socke starten" and chooses her size from one list "Größ
 
 ---
 
-### User Story 2 - Count the "Maschen reduzieren" rounds (Priority: P2)
+### User Story 2 - Count the "Maschen reduzieren" Reihen (Priority: P2)
 
 After "Nach dem Zusammenstricken" she reduces the picked-up stitches: 2 per Reihe (a Reihe is half a round here) until the cast-on count is back, so the step has Aufteilung middle / 2 Reihen. The app shows "Maschen reduzieren: 6 Reihen, bis 68 Maschen (wie Anschlag)" and counts one tap per Reihe like every other counted step (round 5, r31).
 
@@ -69,7 +69,7 @@ After "Nach dem Zusammenstricken" she reduces the picked-up stitches: 2 per Reih
 
 **Acceptance Scenarios**:
 
-1. **Given** a new pair at "Maschen reduzieren", **When** she looks at the step, **Then** she sees the number of rounds and the cast-on count to reach, for example "6 Reihen" and "bis 68 Maschen (wie Anschlag)".
+1. **Given** a new pair at "Maschen reduzieren", **When** she looks at the step, **Then** she sees the number of Reihen and the cast-on count to reach, for example "6 Reihen" and "bis 68 Maschen (wie Anschlag)".
 2. **Given** that step, **When** she taps "Reihe fertig" once per Reihe, **Then** the counter advances by one per tap and the step ends after the last Reihe.
 3. **Given** any new pair, **When** she is on that step, **Then** it has Aufteilung middle / 2 Reihen (15/16: 3, 17/18 and 19/20: 4, 21/22 … 31/32: 5, 33/34 … 45/46: 6) and shows no "Letzte Reihe" note.
 4. **Given** the step, **When** she undoes a tap, **Then** the counter goes back by one, as on other counted steps.

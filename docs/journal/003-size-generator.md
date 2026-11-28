@@ -116,3 +116,34 @@ Owner answers (round 1 Q1–Q7, round 2 Q8):
   recorded in `feedback/round-4.md` (commit 5f2d241). T013 ticked; spec status
   Accepted with SC-005 (her P2 check) open until she starts 27/28 live.
 - Retro entry written (`docs/retro.md`), not sent.
+
+## 2026-11-28 — round 5 (her 27/28 on the live app)
+
+- Branch `003-size-generator-c2` checked out from `origin`. Context at start:
+  small (fresh session).
+- Feedback round 5 recorded before triage (`feedback/round-5.md`, commit
+  cb4ac27): r30 length ~16.5 cm heel to tip vs. modelled sole 16.2 cm (84
+  rounds / 5.2), within ±2 foot rows → as expected, fit on the foot open;
+  r31 Maschen reduzieren = middle / 2 half-round Reihen of 2 decreases.
+  Owner answers "Both yes": foot counts stay; saved pairs keep their step.
+- Triage: r30 → question, answered (no change); r31 → change: spec
+  Clarifications "Session 2026-11-28", US2, FR-003, FR-007, FR-008, SC-001;
+  tasks T014–T017. Analyze (by hand): every new task cites FR/SC IDs; no
+  coverage gap; the golden fixture's `gusset` field stays the length in
+  rounds (frozen, P1), so the app count and the foot model are split in
+  `size-pairs.ts` (`reduceRowsFor` vs `reduceLengthRoundsFor`).
+- Implementation commit 7c5d0a5. Storage and golden fixtures untouched
+  (`git diff --quiet` on both folders).
+- `pnpm verify` (orb, Node 26.13.1, pnpm 9.15.9): lint, typecheck,
+  dep:cruise green; shared 112, web 22, api 11 unit tests; Playwright 28
+  passed (first run failed only because the orb lacked the Chromium headless
+  shell; installed with `playwright install chromium`).
+- Server: `amp orb service start socky-web` (Vite dev), loopback 200; portal
+  https://t-03hbdco8bpj213keddnp8ireb-p23839.onamp.dev/ needs Amp sign-in.
+- Reviewer (fresh context): no blockers, no should-fix. Walk-through on
+  Desktop Chrome and Pixel 7 from a fresh context, tapping only: 27/28 plan
+  "5 Reihen · bis 56 Maschen (wie Anschlag)", no note; reduce step reached
+  after 76 taps at 0 / 5, stored `targetCount: 5`, no note key; exactly 5
+  taps to Fuß. Nits fixed: report step 3 tap count (77 to 1 / 5); US2
+  heading and scenario 1 "rounds" → "Reihen"; STATUS updated.
+- Screenshots: `specs/003-size-generator/review/round-5/{1,2,3}-{desktop,mobile}.png`.
