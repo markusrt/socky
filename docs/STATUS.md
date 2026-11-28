@@ -44,7 +44,7 @@ commands, outcomes, review findings and screenshots go to
 ## Counters
 
 - Rounds held: 5 (1 = 001 C3, 2–3 = 002 C1, 4–5 = 003 C3); global counters
-- Last feedback id: r31 (r15, r27 on 001; r01–r14, r16–r26 on 002; r28–r31 on 003)
+- Last feedback id: r32 (r15, r27 on 001; r01–r14, r16–r26 on 002; r28–r32 on 003)
 
 ## Machine
 
