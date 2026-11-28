@@ -45,7 +45,7 @@
 - [x] T014 [US2] Model and materialize: `counts.reduceToCastOn` = Aufteilung middle / 2 Reihen (a Reihe is half a round, 2 decreases); keep `ceil(middle / 4)` only as the length rounds inside `fixedRows` so every foot count and `fixtures/size-pairs-v1.json` stay unchanged; drop the "Letzte Reihe" note for new pairs, keep its label for saved pairs; unit tests: 15/16 → 3, 17/18 and 19/20 → 4, 27/28 → 5, 37/38 and 45/46 → 6, no note; Tabelle 1 test's reduce column to middle / 2; foot counts unchanged (FR-003, FR-007, FR-008, SC-001)
 - [x] T015 [US2] [US3] Playwright: 27/28 plan shows "5 Reihen · bis 56 Maschen (wie Anschlag)" and no note; the frozen `sessions-v1-pairs.json` pair still counts 3 Reihen with its note (FR-007, FR-008, FR-010, SC-004)
 - [x] T016 [P] Docs: AGENTS.md cheat-sheet, `report.md` §4 row and `vergleich-paare-de.md` note (column = length rounds, app counts middle / 2 Reihen), `quickstart.md` 27/28 steps
-- [ ] T017 [GATE] C3 re-check (round 5): same procedure as T013 (verify, URL, report with a knitter step for the new count, reviewer, STATUS, journal, commit, post, **STOP**)
+- [x] T017 [GATE] C3 re-check (round 5): same procedure as T013 (verify, URL, report with a knitter step for the new count, reviewer, STATUS, journal, commit, post, **STOP**)
 
 ## Dependencies & Execution Order
 

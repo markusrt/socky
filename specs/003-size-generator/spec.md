@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-19
 
-**Status**: Accepted (C3, round 4, 2026-11-20, r28); round 5 (2026-11-28, r30–r31) changes the "Maschen reduzieren" count
+**Status**: Accepted (C3, round 4, 2026-11-20, r28); round 5 (2026-11-28, r30–r31) changes the "Maschen reduzieren" count, accepted 2026-11-28 (r32); SC-005 confirmed for the counts, the fit on the foot is open
 
 **Spec Language**: en
 

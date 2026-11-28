@@ -147,3 +147,11 @@ Owner answers (round 1 Q1–Q7, round 2 Q8):
   taps to Fuß. Nits fixed: report step 3 tap count (77 to 1 / 5); US2
   heading and scenario 1 "rounds" → "Reihen"; STATUS updated.
 - Screenshots: `specs/003-size-generator/review/round-5/{1,2,3}-{desktop,mobile}.png`.
+
+## 2026-11-28 — round 5 accepted and publish
+
+- Preview server and portal proxy had stopped (orb pause, clean log); restarted
+  with `amp orb service restart socky-web`, portal 200 with Socky page.
+- Round 6 feedback (r32 accept) recorded in `feedback/round-6.md` (commit
+  91a109e). T017 ticked; spec status accepted; retro entry written, not sent.
+- Publish: `pnpm ship --mode expert-review` (new PR from `003-size-generator-c2`).

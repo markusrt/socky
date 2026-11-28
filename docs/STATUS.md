@@ -34,12 +34,12 @@ commands, outcomes, review findings and screenshots go to
   pairs 15/16 … 45/46 are the standard (ADR 0007, constitution 2.0.0);
   merged 2026-11-20 (PR #4, `8c2904d`), Pages deploy green, live bundle
   checked 2026-11-27; retro sent upstream (markusrt/mvp-starter#3)
-- Knitter: finished 27/28 on the live app (round 5, r30–r31): length
-  ~16.5 cm as modelled (16.2 cm); "Maschen reduzieren" must be middle / 2
-  half-round Reihen of 2 decreases (27/28: 5), not ceil(middle / 4) of 4
-  Owner 2026-11-28: foot counts stay, saved pairs keep the old step. Fixed
-  on `003-size-generator-c2` (T014–T016); round 5 report posted (T017 GATE)
-- Pending owner decisions: round 5 Q1 (accept after her steps 1–3)
+- 003 follow-up (round 5, r30–r31): her 27/28 length ~16.5 cm as modelled
+  (16.2 cm); "Maschen reduzieren" now counts middle / 2 half-round Reihen
+  of 2 decreases (27/28: 5), foot counts and saved pairs unchanged.
+  Accepted 2026-11-28 (r32, T017); merging `003-size-generator-c2` deploys it
+- Knitter: fit of 27/28 on the child's foot not yet reported (r30)
+- Pending owner decisions: none
 
 ## Counters
 
@@ -75,7 +75,8 @@ commands, outcomes, review findings and screenshots go to
 
 ## Exact next action
 
-1. Wait for the owner's round 5 decision (`review/round-5.md`, GATE T017).
-   Record it as `feedback/round-6.md` (next id r32). On accept: tick T017,
-   `pnpm ship --mode expert-review` from `003-size-generator-c2` (new PR),
-   the owner merges. Roadmap after that: M3.
+1. After the owner merges the `003-size-generator-c2` PR: check the Pages
+   deploy and the live bundle (27/28 plan shows "5 Reihen"), record that
+   as the first commit of the next branch (from updated `main`).
+2. Her fit report on 27/28 (r30) becomes the next feedback item (r33).
+3. Roadmap: M3 (web login + D1 sessions, admin size editor).
